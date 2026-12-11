@@ -427,6 +427,11 @@
       (mem.selecao.includes(n.id) || filtroExtra === 'todas' || (filtroExtra === 'novas' ? ehNova(n) : n.categoria === filtroExtra)));
 
     let html = avisoUltimo();
+    // Jornal que não trouxe nada fica avisado no topo (antes ficava escondido no fim).
+    const falhas = Object.entries(fontes).filter(([, f]) => !f.total);
+    if (falhas.length && !carregando) {
+      html += `<div class="aviso">⚠ Nada veio de: <b>${falhas.map(([, f]) => esc(f.nome)).join(', ')}</b>. Veja o “Diagnóstico das fontes” no fim da lista.</div>`;
+    }
     if (mem.relatorios.length) {
       html += `<div class="secao"><h2>RELATÓRIOS IBBA</h2><div class="linha"></div><span class="n">${mem.relatorios.length}</span></div>`;
       html += mem.relatorios.map(r => `<div class="item sel rel" data-rel="${esc(r.id)}">
@@ -447,7 +452,8 @@
       for (const cat of Object.keys(SECOES)) {
         const g = vis.filter(n => n.categoria === cat);
         if (!g.length) continue;
-        const fortes = g.filter(n => nota(n) >= RELEVANTE || mem.selecao.includes(n.id))
+        // Recolhe só o que ficou abaixo de 2: o que o aprendizado empurrou pra baixo.
+        const fortes = g.filter(n => nota(n) >= 2 || mem.selecao.includes(n.id))
           .sort((a, b) => quandoChegou(b) - quandoChegou(a));
         const fracas = g.filter(n => !fortes.includes(n)).sort((a, b) => nota(b) - nota(a));
         html += `<div class="secao"><h2>${SECOES[cat]}</h2><div class="linha"></div><span class="n">${fortes.length}</span></div>`;
@@ -461,10 +467,6 @@
     html += `<button class="add" id="btnAdd">+ Adicionar notícia com link</button>`;
     html += `<button class="add" id="btnImportar">+ Adicionar clippings anteriores (de quem mandou no grupo)</button>`;
 
-    const falhas = Object.entries(fontes).filter(([, f]) => !f.total);
-    if (falhas.length && !carregando) {
-      html += `<div class="aviso">Sem notícias de: <b>${falhas.map(([, f]) => esc(f.nome)).join(', ')}</b>. Se faltar algo, use o “+ Adicionar” com o link.</div>`;
-    }
     if (Object.keys(fontes).length) {
       html += `<details class="diag"><summary>Diagnóstico das fontes</summary><ul>` +
         Object.values(fontes).map(f => `<li><b>${esc(f.nome)}</b>: ${f.total || 0} notícias${f.via && f.via.length ? ' via ' + f.via.join(' + ') : ''}${f.erros && f.erros.length ? `<br><small>${f.erros.map(esc).join('<br>')}</small>` : ''}</li>`).join('') +

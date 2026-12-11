@@ -32,7 +32,7 @@ const TERMOS = [
     'real estate', 'vacancia', 'zoneamento', 'plano diretor', 'condominios?', 'apartamentos?',
     'empreendimentos?', 'loteament[a-z]*', 'habitac[a-z]*', 'moradias?', 'casa propria', 'alto padrao',
     'itbi', 'iptu', 'alienacao fiduciaria', 'distratos?', 'sbpe', 'airbnb', 'short stay', 'data ?centers?',
-    'centros? de distribuicao', 'last mile', 'cap rate', 'metro quadrado', 'm2', 'm²', 'incc', 'fipe ?zap',
+    'centros? de distribuicao', 'last mile', 'cap rate', 'lcis?', 'construcao civil', 'branded residences?', 'metro quadrado', 'm2', 'm²', 'incc', 'fipe ?zap',
     // empresas e entidades do setor
     'cyrela', 'mrv', 'cury', 'direcional', 'tenda', 'eztec', 'gafisa', 'moura dubeux', 'lavvi', 'mitre',
     'trisul', 'helbor', 'melnick', 'plano ?(&|e) ?plano', 'jhsf', 'tecnisa', 'even', 'pdg', 'rni', 'rossi',
@@ -47,7 +47,8 @@ const TERMOS = [
     'barra da tijuca', 'corporativ[a-z]*', 'logistic[a-z]*', 'hote(l|is)', 'hoteleir[a-z]*', 'resorts?',
     'terrenos?', 'bairros?', 'ultraluxo', 'luxo', 'mans(ao|oes)', 'coberturas?', 'arranha-?ceus?',
     'leil(ao|oes)', 'urbanis[a-z]*', 'adensa[a-z]*', 'campo de marte', 'verticaliz[a-z]*', 'residenc[a-z]*',
-    'casas', 'cimento', 'mao de obra', 'propriedades?', 'ativos? reais', 'cris?', 'lcis?', 'poupanca',
+    'casas', 'cimento', 'mao de obra', 'propriedades?', 'ativos? reais', 'cris?', 'cras?', 'lcas?', 'poupanca', 'mobiliario', 'arquitet[a-z]*',
+    'centros? historicos?', 'decorac(ao|oes)', 'projetos? assinados?', 'design de interiores',
     'estoques?', 'unidades', 'torres?', 'fasano', 'senior living', 'compradores?'],
   // 1: só conta junto com outro termo
   [1, 'caixa', 'juros', 'selic', 'reforma tributaria', 'prefeitura', 'metro', 'greve', 'vendas',
@@ -123,7 +124,7 @@ const FONTES = [
       'https://einvestidor.estadao.com.br/feed/',
     ],
     htmlSempre: ['https://www.estadao.com.br/economia/negocios/', 'https://www.estadao.com.br/economia/'],
-    linkOk: /^https?:\/\/www\.estadao\.com\.br\/(economia|sao-paulo|e-investidor|einvestidor)\/([a-z0-9-]+\/)?[a-z0-9-]{25,}\/?$/i,
+    linkOk: /^https?:\/\/www\.estadao\.com\.br\/(em-alta\/)?(economia|sao-paulo|e-investidor|einvestidor)\/([a-z0-9-]+\/)?[a-z0-9-]{25,}\/?$/i,
   },
   {
     id: 'valor', nome: 'Valor Econômico', dominio: 'valor.globo.com',
